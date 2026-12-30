@@ -1,0 +1,2670 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Amazon Creators API",
+  "version": "1.3.0",
+  "description": "Made by hand, with no other source, from the typed models of Amazon's Python SDK for the Creators API, version 1.3.0 of 21 August 2026, under Apache 2.0 (Tests/Fixtures/creatorsapi-python-sdk, with its LICENSE.txt and NOTICE.txt). Amazon publishes no description of this API. Nothing here is taken from Amazon's documentation."
+ },
+ "servers": [
+  {
+   "url": "https://creatorsapi.amazon"
+  }
+ ],
+ "security": [
+  {
+   "loginWithAmazon": []
+  }
+ ],
+ "paths": {
+  "/catalog/v1/getBrowseNodes": {
+   "post": {
+    "operationId": "getBrowseNodes",
+    "tags": [
+     "catalog"
+    ],
+    "summary": "get_browse_nodes",
+    "parameters": [
+     {
+      "name": "x-marketplace",
+      "in": "header",
+      "required": true,
+      "description": "Target Amazon Locale. Type: String Default Value: None Example: 'www.amazon.com'",
+      "schema": {
+       "type": "string",
+       "maxLength": 1000
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GetBrowseNodesRequestContent"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GetBrowseNodesResponseContent"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is invalid",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not authenticated",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Not allowed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccessDeniedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResourceNotFoundExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Throttled",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ThrottleExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Amazon failed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InternalServerExceptionResponseContent"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/catalog/v1/getFeed": {
+   "post": {
+    "operationId": "getFeed",
+    "tags": [
+     "catalog"
+    ],
+    "summary": "get_feed",
+    "parameters": [
+     {
+      "name": "x-marketplace",
+      "in": "header",
+      "required": true,
+      "description": "Target Amazon Locale.",
+      "schema": {
+       "type": "string",
+       "maxLength": 1000
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GetFeedRequestContent"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GetFeedResponseContent"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is invalid",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not authenticated",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Not allowed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccessDeniedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResourceNotFoundExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Throttled",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ThrottleExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Amazon failed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InternalServerExceptionResponseContent"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/catalog/v1/getItems": {
+   "post": {
+    "operationId": "getItems",
+    "tags": [
+     "catalog"
+    ],
+    "summary": "get_items",
+    "parameters": [
+     {
+      "name": "x-marketplace",
+      "in": "header",
+      "required": true,
+      "description": "Target Amazon Locale.",
+      "schema": {
+       "type": "string",
+       "maxLength": 1000
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GetItemsRequestContent"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GetItemsResponseContent"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is invalid",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not authenticated",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Not allowed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccessDeniedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResourceNotFoundExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Throttled",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ThrottleExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Amazon failed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InternalServerExceptionResponseContent"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/catalog/v1/getVariations": {
+   "post": {
+    "operationId": "getVariations",
+    "tags": [
+     "catalog"
+    ],
+    "summary": "get_variations",
+    "parameters": [
+     {
+      "name": "x-marketplace",
+      "in": "header",
+      "required": true,
+      "description": "Target Amazon Locale. This specifies the marketplace where the items should be searched. Example: 'www.amazon.com'",
+      "schema": {
+       "type": "string",
+       "maxLength": 1000
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GetVariationsRequestContent"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GetVariationsResponseContent"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is invalid",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not authenticated",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Not allowed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccessDeniedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResourceNotFoundExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Throttled",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ThrottleExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Amazon failed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InternalServerExceptionResponseContent"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/catalog/v1/listFeeds": {
+   "post": {
+    "operationId": "listFeeds",
+    "tags": [
+     "catalog"
+    ],
+    "summary": "list_feeds",
+    "parameters": [
+     {
+      "name": "x-marketplace",
+      "in": "header",
+      "required": true,
+      "description": "Target Amazon Locale.",
+      "schema": {
+       "type": "string",
+       "maxLength": 1000
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ListFeedsResponseContent"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is invalid",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not authenticated",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Not allowed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccessDeniedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResourceNotFoundExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Throttled",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ThrottleExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Amazon failed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InternalServerExceptionResponseContent"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/catalog/v1/searchItems": {
+   "post": {
+    "operationId": "searchItems",
+    "tags": [
+     "catalog"
+    ],
+    "summary": "search_items",
+    "parameters": [
+     {
+      "name": "x-marketplace",
+      "in": "header",
+      "required": true,
+      "description": "Target Amazon Locale.",
+      "schema": {
+       "type": "string",
+       "maxLength": 1000
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SearchItemsRequestContent"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SearchItemsResponseContent"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is invalid",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not authenticated",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Not allowed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccessDeniedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResourceNotFoundExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Throttled",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ThrottleExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Amazon failed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InternalServerExceptionResponseContent"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/reports/v1/getReport": {
+   "post": {
+    "operationId": "getReport",
+    "tags": [
+     "reports"
+    ],
+    "summary": "get_report",
+    "parameters": [
+     {
+      "name": "x-marketplace",
+      "in": "header",
+      "required": true,
+      "description": "Target Amazon Locale.",
+      "schema": {
+       "type": "string",
+       "maxLength": 1000
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GetReportRequestContent"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GetReportResponseContent"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is invalid",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not authenticated",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Not allowed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccessDeniedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResourceNotFoundExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Throttled",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ThrottleExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Amazon failed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InternalServerExceptionResponseContent"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/reports/v1/listReports": {
+   "post": {
+    "operationId": "listReports",
+    "tags": [
+     "reports"
+    ],
+    "summary": "list_reports",
+    "parameters": [
+     {
+      "name": "x-marketplace",
+      "in": "header",
+      "required": true,
+      "description": "Target Amazon Locale.",
+      "schema": {
+       "type": "string",
+       "maxLength": 1000
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ListReportsResponseContent"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The request is invalid",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not authenticated",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Not allowed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccessDeniedExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResourceNotFoundExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Throttled",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ThrottleExceptionResponseContent"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Amazon failed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InternalServerExceptionResponseContent"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "loginWithAmazon": {
+    "type": "http",
+    "scheme": "bearer",
+    "description": "An access token of Login with Amazon with the scope creatorsapi::default."
+   }
+  },
+  "schemas": {
+   "AccessDeniedExceptionResponseContent": {
+    "type": "object",
+    "description": "User does not have sufficient access to perform this action.",
+    "required": [
+     "message",
+     "reason"
+    ],
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "The exception type identifier for clients to programmatically identify the exception"
+     },
+     "message": {
+      "type": "string"
+     },
+     "reason": {
+      "$ref": "#/components/schemas/AccessDeniedReason"
+     }
+    }
+   },
+   "AccessDeniedReason": {
+    "description": "Possible reasons for access denial",
+    "type": "string",
+    "enum": [
+     "AssociateNotEligible",
+     "AuthorizationFailed",
+     "Other"
+    ],
+    "x-named": true
+   },
+   "Availability": {
+    "description": "The availability parameter filters available items on Amazon.",
+    "type": "string",
+    "enum": [
+     "Available",
+     "IncludeOutOfStock"
+    ],
+    "x-named": true
+   },
+   "BrowseNode": {
+    "type": "object",
+    "description": "Container for BrowseNode information which includes BrowseNodeId, DisplayName, ContextFreeName, IsRoot, Ancestor, Children, SalesRank associated, etc.",
+    "properties": {
+     "ancestor": {
+      "$ref": "#/components/schemas/BrowseNodeAncestor"
+     },
+     "children": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/BrowseNodeChild"
+      },
+      "description": "List of BrowseNode Children for a particular BrowseNode."
+     },
+     "contextFreeName": {
+      "type": "string",
+      "description": "Indicates a displayable name for a BrowseNode that is fully context free. For e.g. DisplayName of BrowseNodeId: 3060 in US marketplace is 'Orphans & Foster Homes'. One can not infer which root category this browse node belongs to unless we have the ancestry ladder for this browse node i.e. it requires a 'context' for being intuitive. However, the ContextFreeName of this browse node is 'Children's Orphans & Foster Homes Books'. Note that, for a BrowseNode whose DisplayName is already context free will have the same ContextFreeName as DisplayName."
+     },
+     "displayName": {
+      "type": "string",
+      "description": "The display name of the BrowseNode as visible on the Amazon retail website."
+     },
+     "id": {
+      "type": "string",
+      "description": "Indicates the unique identifier of the BrowseNode"
+     },
+     "isRoot": {
+      "type": "boolean",
+      "description": "Indicates if the current BrowseNode is a root category."
+     },
+     "salesRank": {
+      "type": "number"
+     }
+    }
+   },
+   "BrowseNodeAncestor": {
+    "type": "object",
+    "description": "Container for BrowseNode Ancestor information which includes BrowseNodeId, DisplayName, ContextFreeName and Ancestor information if one exists. The container is a ladder containing ancestor information up-to root browse node. That is, the last node in the ladder will be Root Node. Note that a root BrowseNode will not have any ancestor.",
+    "properties": {
+     "ancestor": {
+      "$ref": "#/components/schemas/BrowseNodeAncestor"
+     },
+     "contextFreeName": {
+      "type": "string"
+     },
+     "displayName": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "BrowseNodeChild": {
+    "type": "object",
+    "description": "Container for BrowseNode Child information which contains BrowseNodeId, DisplayName and ContextFreeName information associated with the BrowseNode Child.",
+    "properties": {
+     "contextFreeName": {
+      "type": "string"
+     },
+     "displayName": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "BrowseNodeInfo": {
+    "type": "object",
+    "description": "Container for BrowseNode information associated with a product. Includes WebsiteSalesRank and list of BrowseNodes associated with the product.",
+    "properties": {
+     "browseNodes": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/BrowseNode"
+      },
+      "description": "Container for list of BrowseNodes. BrowseNode contains information related to a BrowseNodeId including Id, DisplayName, ContextFreeName, IsRoot, Ancestor, Children, SalesRank associated, etc."
+     },
+     "websiteSalesRank": {
+      "$ref": "#/components/schemas/WebsiteSalesRank"
+     }
+    }
+   },
+   "BrowseNodesResult": {
+    "type": "object",
+    "description": "The container for BrowseNodes response. It consists of resultant BrowseNodes for the GetBrowseNodes request.",
+    "properties": {
+     "browseNodes": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/BrowseNode"
+      },
+      "description": "Container for BrowseNode information which includes BrowseNodeId, Name, Ancestor, Children, SalesRank associated, etc."
+     }
+    }
+   },
+   "ByLineInfo": {
+    "type": "object",
+    "description": "Container for set of attributes that specifies basic information of the product like Brand, Manufacturer, etc.",
+    "properties": {
+     "brand": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     },
+     "contributors": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Contributor"
+      },
+      "description": "List of contributors associated with the product."
+     },
+     "manufacturer": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     }
+    }
+   },
+   "Classifications": {
+    "type": "object",
+    "description": "Container for set of attributes that are used to classify an item into a particular category.",
+    "properties": {
+     "binding": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     },
+     "productGroup": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     }
+    }
+   },
+   "Condition": {
+    "description": "The condition parameter filters offers by condition type.",
+    "type": "string",
+    "enum": [
+     "Any",
+     "New"
+    ],
+    "x-named": true
+   },
+   "ContentInfo": {
+    "type": "object",
+    "description": "Container for set of attributes that are specific to the content like books, movies.",
+    "properties": {
+     "edition": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     },
+     "languages": {
+      "$ref": "#/components/schemas/Languages"
+     },
+     "pagesCount": {
+      "$ref": "#/components/schemas/SingleIntegerValuedAttribute"
+     },
+     "publicationDate": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     }
+    }
+   },
+   "ContentRating": {
+    "type": "object",
+    "description": "Container for set of attributes that tell what age group is suitable to view said media.",
+    "properties": {
+     "audienceRating": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     }
+    }
+   },
+   "Contributor": {
+    "type": "object",
+    "description": "Container for contributor associated with the product.",
+    "properties": {
+     "locale": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string"
+     },
+     "roleType": {
+      "type": "string"
+     }
+    }
+   },
+   "CustomerReviews": {
+    "type": "object",
+    "description": "Container for customer reviews information associated with a product. Includes weighted star rating and total reviews count.",
+    "properties": {
+     "count": {
+      "type": "number"
+     },
+     "starRating": {
+      "$ref": "#/components/schemas/Rating"
+     }
+    }
+   },
+   "DealDetails": {
+    "type": "object",
+    "description": "Specifies deal information about an offer.",
+    "properties": {
+     "accessType": {
+      "type": "string"
+     },
+     "badge": {
+      "type": "string"
+     },
+     "earlyAccessDurationInMilliseconds": {
+      "type": "number"
+     },
+     "endTime": {
+      "type": "string"
+     },
+     "percentClaimed": {
+      "type": "number"
+     },
+     "startTime": {
+      "type": "string"
+     }
+    }
+   },
+   "DeliveryFlag": {
+    "type": "string",
+    "enum": [
+     "AmazonGlobal",
+     "FreeShipping",
+     "FulfilledByAmazon",
+     "Prime"
+    ],
+    "x-named": true
+   },
+   "DimensionBasedAttribute": {
+    "type": "object",
+    "description": "Container for attributes which are dimension based for example ItemDimensions, etc.",
+    "properties": {
+     "height": {
+      "$ref": "#/components/schemas/UnitBasedAttribute"
+     },
+     "length": {
+      "$ref": "#/components/schemas/UnitBasedAttribute"
+     },
+     "weight": {
+      "$ref": "#/components/schemas/UnitBasedAttribute"
+     },
+     "width": {
+      "$ref": "#/components/schemas/UnitBasedAttribute"
+     }
+    }
+   },
+   "ErrorData": {
+    "type": "object",
+    "description": "Error information for partial failures within a successful response. Used when an operation succeeds overall but encounters errors for specific items or resources.",
+    "required": [
+     "code",
+     "message"
+    ],
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "A unique code identifying the specific error condition (e.g., 'InvalidItemId', 'ItemNotFound')"
+     },
+     "message": {
+      "type": "string",
+      "description": "A human-readable description of the error"
+     }
+    }
+   },
+   "ExternalIds": {
+    "type": "object",
+    "description": "Container for set of identifiers that is used globally to identify a particular product.",
+    "properties": {
+     "eans": {
+      "$ref": "#/components/schemas/MultiValuedAttribute"
+     },
+     "isbns": {
+      "$ref": "#/components/schemas/MultiValuedAttribute"
+     },
+     "upcs": {
+      "$ref": "#/components/schemas/MultiValuedAttribute"
+     }
+    }
+   },
+   "Feed": {
+    "type": "object",
+    "required": [
+     "feedName",
+     "size",
+     "md5",
+     "lastUpdated"
+    ],
+    "properties": {
+     "feedName": {
+      "type": "string"
+     },
+     "size": {
+      "type": "number"
+     },
+     "md5": {
+      "type": "string"
+     },
+     "lastUpdated": {
+      "type": "string"
+     },
+     "feedType": {
+      "$ref": "#/components/schemas/FeedType"
+     }
+    }
+   },
+   "FeedType": {
+    "type": "string",
+    "enum": [
+     "PRODUCT_FEEDS",
+     "DEALS_FEEDS"
+    ],
+    "x-named": true
+   },
+   "GetBrowseNodesRequestContent": {
+    "type": "object",
+    "description": "Input for the GetBrowseNodes operation to retrieve browse node information.",
+    "required": [
+     "partnerTag",
+     "browseNodeIds"
+    ],
+    "properties": {
+     "partnerTag": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": ".*\\S.*",
+      "description": "Unique ID for a partner. Type: String (Non-Empty) Default Value: None Example: 'xyz-20'"
+     },
+     "browseNodeIds": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "maxLength": 19
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "description": "List of BrowseNodeIds. A BrowseNodeId is a unique ID assigned by Amazon that identifies a product category/sub-category. The BrowseNodeId is a positive Long having max value upto Long.MAX_VALUE i.e. 9223372036854775807 (inclusive). Type: List of Strings (Positive Long only) (up to 10) Default Value: None Example: ['283155', '3040']"
+     },
+     "languagesOfPreference": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "maxLength": 1000
+      },
+      "maxItems": 1,
+      "description": "Languages of preference in which the information should be returned in response. By default the information is returned in the default language of the marketplace. Expected locale format is the ISO 639 language code followed by underscore followed by the ISO 3166 country code (i.e. en_US, fr_CA etc.). Currently only single language of preference is supported. Type: List of Strings (Non-Empty) Default Value: None Example: ['en_US']"
+     },
+     "resources": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/GetBrowseNodesResource"
+      },
+      "maxItems": 100,
+      "description": "Specifies the types of values to return. You can specify multiple resources in one request. For list of valid Resources for SearchItems operation, refer Resources Parameter. Type: List of String Default Value: ItemInfo.Title"
+     }
+    }
+   },
+   "GetBrowseNodesResource": {
+    "description": "Resources for GetBrowseNodes operation which specify the values to return in the API response.",
+    "type": "string",
+    "enum": [
+     "browseNodes.ancestor",
+     "browseNodes.children"
+    ],
+    "x-named": true
+   },
+   "GetBrowseNodesResponseContent": {
+    "type": "object",
+    "description": "The response object for the GetBrowseNodes operation.",
+    "properties": {
+     "browseNodesResult": {
+      "$ref": "#/components/schemas/BrowseNodesResult"
+     },
+     "errors": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/ErrorData"
+      },
+      "description": "List of partial errors encountered during request processing in an otherwise successful response"
+     }
+    }
+   },
+   "GetFeedRequestContent": {
+    "type": "object",
+    "required": [
+     "feedName"
+    ],
+    "properties": {
+     "feedName": {
+      "type": "string",
+      "minLength": 1
+     },
+     "feedType": {
+      "$ref": "#/components/schemas/FeedType"
+     }
+    }
+   },
+   "GetFeedResponseContent": {
+    "type": "object",
+    "required": [
+     "url"
+    ],
+    "properties": {
+     "url": {
+      "type": "string"
+     }
+    }
+   },
+   "GetItemsRequestContent": {
+    "type": "object",
+    "required": [
+     "partnerTag",
+     "itemIds"
+    ],
+    "properties": {
+     "partnerTag": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": ".*\\S.*",
+      "description": "An alphanumeric token that uniquely identifies a partner. If the value of PartnerType is Associates, enter your Store Id or tracking ID."
+     },
+     "itemIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1
+     },
+     "condition": {
+      "$ref": "#/components/schemas/Condition"
+     },
+     "currencyOfPreference": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": ".*\\S.*",
+      "description": "Currency of preference in which the prices information should be returned in response. By default the prices are returned in the default currency of the marketplace. Expected currency code format is the ISO 4217 currency code (i.e. USD, EUR etc.)."
+     },
+     "languagesOfPreference": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "maxLength": 1000
+      },
+      "maxItems": 1,
+      "description": "Languages in order of preference in which the item information should be returned in response. By default the item information is returned in the default language of the marketplace."
+     },
+     "properties": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "Reserved parameter for specifying key-value pairs. This is a flexible mechanism for passing additional context or metadata to the API."
+     },
+     "resources": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/GetItemsResource"
+      },
+      "maxItems": 100
+     }
+    }
+   },
+   "GetItemsResource": {
+    "type": "string",
+    "enum": [
+     "browseNodeInfo.browseNodes",
+     "browseNodeInfo.browseNodes.ancestor",
+     "browseNodeInfo.browseNodes.salesRank",
+     "browseNodeInfo.websiteSalesRank",
+     "customerReviews.count",
+     "customerReviews.starRating",
+     "images.primary.small",
+     "images.primary.medium",
+     "images.primary.large",
+     "images.primary.highRes",
+     "images.variants.small",
+     "images.variants.medium",
+     "images.variants.large",
+     "images.variants.highRes",
+     "itemInfo.byLineInfo",
+     "itemInfo.contentInfo",
+     "itemInfo.contentRating",
+     "itemInfo.classifications",
+     "itemInfo.externalIds",
+     "itemInfo.features",
+     "itemInfo.manufactureInfo",
+     "itemInfo.productInfo",
+     "itemInfo.technicalInfo",
+     "itemInfo.title",
+     "itemInfo.tradeInInfo",
+     "parentASIN",
+     "offersV2.listings.availability",
+     "offersV2.listings.condition",
+     "offersV2.listings.dealDetails",
+     "offersV2.listings.isBuyBoxWinner",
+     "offersV2.listings.loyaltyPoints",
+     "offersV2.listings.merchantInfo",
+     "offersV2.listings.price",
+     "offersV2.listings.type"
+    ],
+    "x-named": true
+   },
+   "GetItemsResponseContent": {
+    "type": "object",
+    "description": "The response object for the get items operation.",
+    "properties": {
+     "itemsResult": {
+      "$ref": "#/components/schemas/ItemsResult"
+     },
+     "errors": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/ErrorData"
+      },
+      "description": "List of partial errors encountered during request processing in an otherwise successful response"
+     }
+    }
+   },
+   "GetReportRequestContent": {
+    "type": "object",
+    "required": [
+     "filename"
+    ],
+    "properties": {
+     "filename": {
+      "type": "string",
+      "minLength": 1
+     },
+     "reportType": {
+      "$ref": "#/components/schemas/ReportType"
+     }
+    }
+   },
+   "GetReportResponseContent": {
+    "type": "object",
+    "required": [
+     "url"
+    ],
+    "properties": {
+     "url": {
+      "type": "string"
+     }
+    }
+   },
+   "GetVariationsRequestContent": {
+    "type": "object",
+    "description": "Input for the GetVariations operation to retrieve product variation information.",
+    "required": [
+     "partnerTag",
+     "asin"
+    ],
+    "properties": {
+     "partnerTag": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": ".*\\S.*",
+      "description": "Unique Id for a partner. This is used to identify the associate tag for tracking affiliate commissions. Example: 'xyz-20'"
+     },
+     "asin": {
+      "type": "string",
+      "pattern": "^[0-9]{9}[0-9X]|[A-Z][A-Z0-9]{9}$",
+      "description": "Amazon Standard Identification Number. This can be either a parent ASIN (to retrieve all variations) or a child ASIN (to retrieve sibling variations). Type: Non-Empty String. Example: 'B0199980K4'"
+     },
+     "condition": {
+      "$ref": "#/components/schemas/Condition"
+     },
+     "currencyOfPreference": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": ".*\\S.*",
+      "description": "Currency of preference in which the prices information should be returned in response. By default the prices are returned in the default currency of the marketplace. Expected currency code format is the ISO 4217 currency code (i.e. USD, EUR etc.). Example: 'USD'"
+     },
+     "languagesOfPreference": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "maxLength": 1000
+      },
+      "maxItems": 1,
+      "description": "Languages of preference in which the information should be returned in response. By default the information is returned in the default language of the marketplace. Expected locale format is the ISO 639 language code followed by underscore followed by the ISO 3166 country code (i.e. en_US, fr_CA etc.). Currently only single language of preference is supported. Example: ['en_US']"
+     },
+     "properties": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "Reserved parameter for specifying key-value pairs. This is a flexible mechanism for passing additional context or metadata to the API."
+     },
+     "resources": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/GetVariationsResource"
+      },
+      "maxItems": 100,
+      "description": "Specifies the types of values to return. You can specify multiple resources in one request. Supports high-level resources such as: - BrowseNodeInfo resources (browse nodes, ancestor, sales rank, website sales rank) - Images resources (primary and variant images in small, medium, large sizes) - ItemInfo resources (title, features, product info, technical info, etc.) - OffersV2 resources (availability, condition, price, merchant info, deal details) - VariationSummary resources (price range, variation dimensions) - ParentASIN Default: ['ItemInfo.Title']"
+     },
+     "variationCount": {
+      "type": "number",
+      "maximum": 10,
+      "minimum": 1,
+      "description": "Number of variations to be returned per page in GetVariations. By default, GetVariations returns 10 variations per page. Valid range: 1-10. Type: Positive Integer Less than or equal to 10 Default: 10 Example: 10  Use this parameter to control how many variations are returned in each response. When combined with VariationPage, you can paginate through all available variations."
+     },
+     "variationPage": {
+      "type": "number",
+      "minimum": 1,
+      "description": "Page number of variations returned by GetVariations. By default, GetVariations returns the first page. Use VariationPage to return a subsection of the response. By default, there are 10 variations per page (configurable via VariationCount). Type: Positive Integer Default: 1 Example: 1"
+     }
+    }
+   },
+   "GetVariationsResource": {
+    "type": "string",
+    "enum": [
+     "browseNodeInfo.browseNodes",
+     "browseNodeInfo.browseNodes.ancestor",
+     "browseNodeInfo.browseNodes.salesRank",
+     "browseNodeInfo.websiteSalesRank",
+     "customerReviews.count",
+     "customerReviews.starRating",
+     "images.primary.small",
+     "images.primary.medium",
+     "images.primary.large",
+     "images.primary.highRes",
+     "images.variants.small",
+     "images.variants.medium",
+     "images.variants.large",
+     "images.variants.highRes",
+     "itemInfo.byLineInfo",
+     "itemInfo.contentInfo",
+     "itemInfo.contentRating",
+     "itemInfo.classifications",
+     "itemInfo.externalIds",
+     "itemInfo.features",
+     "itemInfo.manufactureInfo",
+     "itemInfo.productInfo",
+     "itemInfo.technicalInfo",
+     "itemInfo.title",
+     "itemInfo.tradeInInfo",
+     "parentASIN",
+     "offersV2.listings.availability",
+     "offersV2.listings.condition",
+     "offersV2.listings.dealDetails",
+     "offersV2.listings.isBuyBoxWinner",
+     "offersV2.listings.loyaltyPoints",
+     "offersV2.listings.merchantInfo",
+     "offersV2.listings.price",
+     "offersV2.listings.type",
+     "variationSummary.price.highestPrice",
+     "variationSummary.price.lowestPrice",
+     "variationSummary.variationDimension"
+    ],
+    "x-named": true
+   },
+   "GetVariationsResponseContent": {
+    "type": "object",
+    "description": "The response object for the get variations operation.",
+    "properties": {
+     "variationsResult": {
+      "$ref": "#/components/schemas/VariationsResult"
+     },
+     "errors": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/ErrorData"
+      },
+      "description": "List of partial errors encountered during request processing in an otherwise successful response"
+     }
+    }
+   },
+   "ImageSize": {
+    "type": "object",
+    "description": "Container for image attributes like URL, height and width for a particular image size of a particular image type.",
+    "properties": {
+     "url": {
+      "type": "string"
+     },
+     "height": {
+      "type": "number"
+     },
+     "width": {
+      "type": "number"
+     }
+    }
+   },
+   "ImageType": {
+    "type": "object",
+    "description": "Container for image sizes associated with an image type. Images are returned in various sizes like small, medium and large.",
+    "properties": {
+     "small": {
+      "$ref": "#/components/schemas/ImageSize"
+     },
+     "medium": {
+      "$ref": "#/components/schemas/ImageSize"
+     },
+     "large": {
+      "$ref": "#/components/schemas/ImageSize"
+     },
+     "hiRes": {
+      "$ref": "#/components/schemas/ImageSize"
+     }
+    }
+   },
+   "Images": {
+    "type": "object",
+    "description": "Container for image information associated with a product. Includes url, size, and other image attributes.",
+    "properties": {
+     "primary": {
+      "$ref": "#/components/schemas/ImageType"
+     },
+     "variants": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/ImageType"
+      },
+      "description": "List of image type which identifies a image as Primary and Variant. Primary denotes the image which is displayed in search results and on the detail page. Variant includes everything else."
+     }
+    }
+   },
+   "InternalServerExceptionResponseContent": {
+    "type": "object",
+    "description": "Unexpected error during processing of request. Clients should retry with exponential backoff.",
+    "required": [
+     "message"
+    ],
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "The exception type identifier for clients to programmatically identify the exception"
+     },
+     "message": {
+      "type": "string"
+     }
+    }
+   },
+   "Item": {
+    "type": "object",
+    "description": "Container for item information such as ASIN, Detail Page URL and other attributes. It also includes containers for various item related resources like Images, ItemInfo, etc.",
+    "properties": {
+     "asin": {
+      "type": "string"
+     },
+     "browseNodeInfo": {
+      "$ref": "#/components/schemas/BrowseNodeInfo"
+     },
+     "customerReviews": {
+      "$ref": "#/components/schemas/CustomerReviews"
+     },
+     "detailPageURL": {
+      "type": "string"
+     },
+     "images": {
+      "$ref": "#/components/schemas/Images"
+     },
+     "itemInfo": {
+      "$ref": "#/components/schemas/ItemInfo"
+     },
+     "offersV2": {
+      "$ref": "#/components/schemas/OffersV2"
+     },
+     "parentASIN": {
+      "type": "string"
+     },
+     "score": {
+      "type": "number"
+     },
+     "variationAttributes": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/VariationAttribute"
+      },
+      "description": "List of offer listing associated with a product."
+     }
+    }
+   },
+   "ItemInfo": {
+    "type": "object",
+    "description": "Container for ItemInfo high level resource which is a collection of large number of attributes describing a product.",
+    "properties": {
+     "byLineInfo": {
+      "$ref": "#/components/schemas/ByLineInfo"
+     },
+     "classifications": {
+      "$ref": "#/components/schemas/Classifications"
+     },
+     "contentInfo": {
+      "$ref": "#/components/schemas/ContentInfo"
+     },
+     "contentRating": {
+      "$ref": "#/components/schemas/ContentRating"
+     },
+     "externalIds": {
+      "$ref": "#/components/schemas/ExternalIds"
+     },
+     "features": {
+      "$ref": "#/components/schemas/MultiValuedAttribute"
+     },
+     "manufactureInfo": {
+      "$ref": "#/components/schemas/ManufactureInfo"
+     },
+     "productInfo": {
+      "$ref": "#/components/schemas/ProductInfo"
+     },
+     "technicalInfo": {
+      "$ref": "#/components/schemas/TechnicalInfo"
+     },
+     "title": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     },
+     "tradeInInfo": {
+      "$ref": "#/components/schemas/TradeInInfo"
+     }
+    }
+   },
+   "ItemsResult": {
+    "type": "object",
+    "description": "The container for Items response. It consists of resultant Items for the GetItems request.",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Item"
+      },
+      "description": "List of Item which is a container for item information."
+     }
+    }
+   },
+   "LanguageType": {
+    "type": "object",
+    "description": "Container for language type used to describe the language value associated with the item.",
+    "properties": {
+     "displayValue": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     }
+    }
+   },
+   "Languages": {
+    "type": "object",
+    "description": "Container for languages associated with the product.",
+    "properties": {
+     "displayValues": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/LanguageType"
+      },
+      "description": "List of language types."
+     },
+     "label": {
+      "type": "string"
+     },
+     "locale": {
+      "type": "string"
+     }
+    }
+   },
+   "ListFeedsResponseContent": {
+    "type": "object",
+    "properties": {
+     "feeds": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Feed"
+      }
+     }
+    }
+   },
+   "ListReportsResponseContent": {
+    "type": "object",
+    "required": [
+     "reports"
+    ],
+    "properties": {
+     "reports": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/ReportMetadata"
+      }
+     }
+    }
+   },
+   "ManufactureInfo": {
+    "type": "object",
+    "description": "Container for set of attributes that specifies manufacturing related information of a product.",
+    "properties": {
+     "itemPartNumber": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     },
+     "model": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     },
+     "warranty": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     }
+    }
+   },
+   "Money": {
+    "type": "object",
+    "description": "Used to return the information about the Money value or amount. Consists of the integral value, the currency codes and the formatted price which can be used for display purposes.",
+    "properties": {
+     "amount": {
+      "type": "number"
+     },
+     "currency": {
+      "type": "string"
+     },
+     "displayAmount": {
+      "type": "string"
+     }
+    }
+   },
+   "MultiValuedAttribute": {
+    "type": "object",
+    "description": "Container for attributes of multi-valued type.",
+    "properties": {
+     "displayValues": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "List of primitive string type."
+     },
+     "label": {
+      "type": "string"
+     },
+     "locale": {
+      "type": "string"
+     }
+    }
+   },
+   "OfferAvailabilityV2": {
+    "type": "object",
+    "description": "Specifies availability information about an offer.",
+    "properties": {
+     "message": {
+      "type": "string"
+     },
+     "maxOrderQuantity": {
+      "type": "number"
+     },
+     "minOrderQuantity": {
+      "type": "number"
+     },
+     "type": {
+      "type": "string"
+     }
+    }
+   },
+   "OfferConditionV2": {
+    "type": "object",
+    "description": "Specifies the condition of the offer.",
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "subCondition": {
+      "type": "string"
+     },
+     "conditionNote": {
+      "type": "string"
+     }
+    }
+   },
+   "OfferListingV2": {
+    "type": "object",
+    "description": "Specifies about various offer listings associated with the product.",
+    "properties": {
+     "availability": {
+      "$ref": "#/components/schemas/OfferAvailabilityV2"
+     },
+     "condition": {
+      "$ref": "#/components/schemas/OfferConditionV2"
+     },
+     "dealDetails": {
+      "$ref": "#/components/schemas/DealDetails"
+     },
+     "isBuyBoxWinner": {
+      "type": "boolean"
+     },
+     "loyaltyPoints": {
+      "$ref": "#/components/schemas/OfferLoyaltyPointsV2"
+     },
+     "merchantInfo": {
+      "$ref": "#/components/schemas/OfferMerchantInfoV2"
+     },
+     "price": {
+      "$ref": "#/components/schemas/OfferPriceV2"
+     },
+     "type": {
+      "$ref": "#/components/schemas/OfferType"
+     },
+     "violatesMAP": {
+      "type": "boolean"
+     }
+    }
+   },
+   "OfferLoyaltyPointsV2": {
+    "type": "object",
+    "description": "Specifies loyalty points in any region against an offer. Right now, only supporting JP marketplace.",
+    "properties": {
+     "points": {
+      "type": "number"
+     }
+    }
+   },
+   "OfferMerchantInfoV2": {
+    "type": "object",
+    "description": "Specifies seller information of an offer.",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "OfferPriceV2": {
+    "type": "object",
+    "description": "Specifies buying price of an offer.",
+    "properties": {
+     "money": {
+      "$ref": "#/components/schemas/Money"
+     },
+     "pricePerUnit": {
+      "$ref": "#/components/schemas/Money"
+     },
+     "savings": {
+      "$ref": "#/components/schemas/OfferSavings"
+     },
+     "savingBasis": {
+      "$ref": "#/components/schemas/OfferSavingBasis"
+     }
+    }
+   },
+   "OfferSavingBasis": {
+    "type": "object",
+    "description": "Specifies Saving Basis of an offer",
+    "properties": {
+     "money": {
+      "$ref": "#/components/schemas/Money"
+     },
+     "savingBasisType": {
+      "$ref": "#/components/schemas/SavingBasisType"
+     },
+     "savingBasisTypeLabel": {
+      "type": "string"
+     }
+    }
+   },
+   "OfferSavings": {
+    "type": "object",
+    "description": "Specifies savings on an offer. This is calculated by taking reference as saving basis price.",
+    "properties": {
+     "money": {
+      "$ref": "#/components/schemas/Money"
+     },
+     "percentage": {
+      "type": "number"
+     }
+    }
+   },
+   "OfferType": {
+    "description": "The OfferType is an optional parameter that indicates the type of offer. We only use this for special callouts. Standard Offers will not have a particular type.",
+    "type": "string",
+    "enum": [
+     "HAUL",
+     "SUBSCRIBE_AND_SAVE",
+     "LIGHTNING_DEAL"
+    ],
+    "x-named": true
+   },
+   "OffersV2": {
+    "type": "object",
+    "description": "The Offers resource contains various resources related to offer listings and summaries for an item.",
+    "properties": {
+     "listings": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/OfferListingV2"
+      },
+      "description": "List of offer listing associated with a product."
+     }
+    }
+   },
+   "ProductInfo": {
+    "type": "object",
+    "description": "Container for set of attributes that describes non-technical aspects of the product.",
+    "properties": {
+     "color": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     },
+     "isAdultProduct": {
+      "$ref": "#/components/schemas/SingleBooleanValuedAttribute"
+     },
+     "itemDimensions": {
+      "$ref": "#/components/schemas/DimensionBasedAttribute"
+     },
+     "releaseDate": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     },
+     "size": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     },
+     "unitCount": {
+      "$ref": "#/components/schemas/SingleIntegerValuedAttribute"
+     }
+    }
+   },
+   "Rating": {
+    "type": "object",
+    "description": "Container for weighted star rating information associated with a product.",
+    "properties": {
+     "value": {
+      "type": "number"
+     }
+    }
+   },
+   "Refinement": {
+    "type": "object",
+    "description": "Container for a search refinement which includes refinement attributes like Id, Display Name and refinement values.",
+    "properties": {
+     "bins": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/RefinementBin"
+      },
+      "description": "List of refinement bins which contains the values for a particular refinement."
+     },
+     "displayName": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "RefinementBin": {
+    "type": "object",
+    "description": "Container for a refinement bin which contains values for a particular refinement.",
+    "properties": {
+     "displayName": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     }
+    }
+   },
+   "ReportMetadata": {
+    "type": "object",
+    "required": [
+     "filename",
+     "md5",
+     "size",
+     "lastModified"
+    ],
+    "properties": {
+     "filename": {
+      "type": "string"
+     },
+     "md5": {
+      "type": "string"
+     },
+     "size": {
+      "type": "number"
+     },
+     "lastModified": {
+      "type": "string"
+     },
+     "reportType": {
+      "$ref": "#/components/schemas/ReportType"
+     }
+    }
+   },
+   "ReportType": {
+    "description": "The source program a report belongs to. Stamped on ListReports response entries under the enforced treatment so callers can distinguish Creator Central from Creator Connections reports and route GetReport explicitly.",
+    "type": "string",
+    "enum": [
+     "CREATOR_CENTRAL",
+     "CREATOR_CONNECTIONS"
+    ],
+    "x-named": true
+   },
+   "ResourceNotFoundExceptionResponseContent": {
+    "type": "object",
+    "description": "Request references a resource which does not exist.",
+    "required": [
+     "message",
+     "resourceId",
+     "resourceType"
+    ],
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "The exception type identifier for clients to programmatically identify the exception"
+     },
+     "message": {
+      "type": "string"
+     },
+     "resourceId": {
+      "type": "string"
+     },
+     "resourceType": {
+      "type": "string"
+     }
+    }
+   },
+   "SavingBasisType": {
+    "description": "The SavingBasisType parameter is used for EU omnibus compliance.",
+    "type": "string",
+    "enum": [
+     "LIST_PRICE",
+     "LOWEST_PRICE",
+     "LOWEST_PRICE_STRIKETHROUGH",
+     "WAS_PRICE"
+    ],
+    "x-named": true
+   },
+   "SearchItemsRequestContent": {
+    "type": "object",
+    "description": "The request object for the search items operation. It contains the request parameters for the search items operation.",
+    "required": [
+     "partnerTag"
+    ],
+    "properties": {
+     "actor": {
+      "type": "string",
+      "maxLength": 1000,
+      "pattern": ".*\\S.*",
+      "description": "Actor name associated with the item. You can enter all or part of the name."
+     },
+     "artist": {
+      "type": "string",
+      "maxLength": 1000,
+      "pattern": ".*\\S.*",
+      "description": "Artist name associated with the item. You can enter all or part of the name."
+     },
+     "author": {
+      "type": "string",
+      "maxLength": 1000,
+      "pattern": ".*\\S.*",
+      "description": "Author name associated with the item. You can enter all or part of the name."
+     },
+     "availability": {
+      "$ref": "#/components/schemas/Availability"
+     },
+     "brand": {
+      "type": "string",
+      "maxLength": 1000,
+      "pattern": ".*\\S.*",
+      "description": "Brand name associated with the item. You can enter all or part of the name."
+     },
+     "browseNodeId": {
+      "type": "string",
+      "maxLength": 19,
+      "pattern": "^[1-9][0-9]*$",
+      "description": "A unique ID assigned by Amazon that identifies a product category/sub-category. The BrowseNodeId is a positive Long having max value upto Long.MAX_VALUE i.e. 9223372036854775807 (inclusive)."
+     },
+     "condition": {
+      "$ref": "#/components/schemas/Condition"
+     },
+     "currencyOfPreference": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": ".*\\S.*",
+      "description": "Currency of preference in which the prices information should be returned in response. By default the prices are returned in the default currency of the marketplace. Expected currency code format is the ISO 4217 currency code (i.e. USD, EUR etc.)."
+     },
+     "deliveryFlags": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/DeliveryFlag"
+      },
+      "maxItems": 100,
+      "description": "List of DeliveryFlag which denotes a certain delivery program."
+     },
+     "itemCount": {
+      "type": "number",
+      "maximum": 100,
+      "minimum": 1,
+      "description": "The number of items desired in SearchItems response."
+     },
+     "itemPage": {
+      "type": "number",
+      "maximum": 10,
+      "minimum": 1,
+      "description": "The specific page of items to be returned from the available Search Results."
+     },
+     "keywords": {
+      "type": "string",
+      "maxLength": 1000,
+      "pattern": ".*\\S.*",
+      "description": "A word or phrase that describes an item i.e. the search query."
+     },
+     "languagesOfPreference": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "maxLength": 1000
+      },
+      "maxItems": 1,
+      "description": "Languages in order of preference in which the item information should be returned in response. By default the item information is returned in the default language of the marketplace."
+     },
+     "maxPrice": {
+      "type": "number",
+      "minimum": 1,
+      "description": "The MaxPrice parameter filters search results to items with at least one offer price below the specified value."
+     },
+     "minPrice": {
+      "type": "number",
+      "minimum": 1,
+      "description": "The MinPrice parameter filters search results to items with at least one offer price above the specified value."
+     },
+     "minReviewsRating": {
+      "type": "number",
+      "maximum": 4,
+      "minimum": 1,
+      "description": "The MinReviewsRating parameter filters search results to items with customer review ratings above specified value."
+     },
+     "minSavingPercent": {
+      "type": "number",
+      "maximum": 99,
+      "minimum": 1,
+      "description": "The MinSavingPercent parameter filters search results to items with at least one offer having saving percentage above the specified value."
+     },
+     "partnerTag": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": ".*\\S.*",
+      "description": "Unique Id for a partner. This is used to identify the associate tag for tracking affiliate commissions. Example: 'xyz-20'"
+     },
+     "properties": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "Reserved parameter for specifying key-value pairs. This is a flexible mechanism for passing additional context or metadata to the API."
+     },
+     "resources": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/SearchItemsResource"
+      },
+      "maxItems": 100,
+      "description": "List of resources for SearchItems operation which specify the values to return."
+     },
+     "searchIndex": {
+      "type": "string",
+      "maxLength": 1000,
+      "pattern": ".*\\S.*",
+      "description": "Indicates the product category to search. SearchIndex values differ by marketplace."
+     },
+     "sortBy": {
+      "$ref": "#/components/schemas/SortBy"
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 1000,
+      "pattern": ".*\\S.*",
+      "description": "Title associated with the item."
+     }
+    }
+   },
+   "SearchItemsResource": {
+    "type": "string",
+    "enum": [
+     "browseNodeInfo.browseNodes",
+     "browseNodeInfo.browseNodes.ancestor",
+     "browseNodeInfo.browseNodes.salesRank",
+     "browseNodeInfo.websiteSalesRank",
+     "customerReviews.count",
+     "customerReviews.starRating",
+     "images.primary.small",
+     "images.primary.medium",
+     "images.primary.large",
+     "images.primary.highRes",
+     "images.variants.small",
+     "images.variants.medium",
+     "images.variants.large",
+     "images.variants.highRes",
+     "itemInfo.byLineInfo",
+     "itemInfo.contentInfo",
+     "itemInfo.contentRating",
+     "itemInfo.classifications",
+     "itemInfo.externalIds",
+     "itemInfo.features",
+     "itemInfo.manufactureInfo",
+     "itemInfo.productInfo",
+     "itemInfo.technicalInfo",
+     "itemInfo.title",
+     "itemInfo.tradeInInfo",
+     "offersV2.listings.availability",
+     "offersV2.listings.condition",
+     "offersV2.listings.dealDetails",
+     "offersV2.listings.isBuyBoxWinner",
+     "offersV2.listings.loyaltyPoints",
+     "offersV2.listings.merchantInfo",
+     "offersV2.listings.price",
+     "offersV2.listings.type",
+     "parentASIN",
+     "searchRefinements"
+    ],
+    "x-named": true
+   },
+   "SearchItemsResponseContent": {
+    "type": "object",
+    "description": "The response object for SearchItems operation.",
+    "properties": {
+     "searchResult": {
+      "$ref": "#/components/schemas/SearchResult"
+     },
+     "errors": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/ErrorData"
+      },
+      "description": "List of partial errors encountered during request processing in an otherwise successful response"
+     }
+    }
+   },
+   "SearchRefinements": {
+    "type": "object",
+    "description": "Container for SearchRefinements resource which helps in filtering search results obtained from SearchItems operation. It contains relevant SearchIndexes, BrowseNodes and other dynamic refinements for a search request.",
+    "properties": {
+     "browseNode": {
+      "$ref": "#/components/schemas/Refinement"
+     },
+     "otherRefinements": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Refinement"
+      },
+      "description": "List of refinements."
+     },
+     "searchIndex": {
+      "$ref": "#/components/schemas/Refinement"
+     }
+    }
+   },
+   "SearchResult": {
+    "type": "object",
+    "description": "The container for SearchItems response. It consists of search results items and some meta-data about the search result like TotalResultCount, SearchURL and SearchRefinements.",
+    "properties": {
+     "totalResultCount": {
+      "type": "number"
+     },
+     "searchURL": {
+      "type": "string"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Item"
+      },
+      "description": "List of Item which is a container for item information."
+     },
+     "searchRefinements": {
+      "$ref": "#/components/schemas/SearchRefinements"
+     }
+    }
+   },
+   "SingleBooleanValuedAttribute": {
+    "type": "object",
+    "description": "Container for attributes of single boolean-valued type.",
+    "properties": {
+     "displayValue": {
+      "type": "boolean"
+     },
+     "label": {
+      "type": "string"
+     },
+     "locale": {
+      "type": "string"
+     }
+    }
+   },
+   "SingleIntegerValuedAttribute": {
+    "type": "object",
+    "description": "Container for attributes of single integer-valued type.",
+    "properties": {
+     "displayValue": {
+      "type": "number"
+     },
+     "label": {
+      "type": "string"
+     },
+     "locale": {
+      "type": "string"
+     }
+    }
+   },
+   "SingleStringValuedAttribute": {
+    "type": "object",
+    "description": "Container for attributes of single string-valued type.",
+    "properties": {
+     "displayValue": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "locale": {
+      "type": "string"
+     }
+    }
+   },
+   "SortBy": {
+    "description": "Specifies the way in which items in the response are sorted.",
+    "type": "string",
+    "enum": [
+     "AvgCustomerReviews",
+     "Featured",
+     "NewestArrivals",
+     "Price:HighToLow",
+     "Price:LowToHigh",
+     "Relevance"
+    ],
+    "x-named": true
+   },
+   "TechnicalInfo": {
+    "type": "object",
+    "description": "Container for set of attributes that describes the technical aspects of the product.",
+    "properties": {
+     "energyEfficiencyClass": {
+      "$ref": "#/components/schemas/SingleStringValuedAttribute"
+     },
+     "formats": {
+      "$ref": "#/components/schemas/MultiValuedAttribute"
+     }
+    }
+   },
+   "ThrottleExceptionResponseContent": {
+    "type": "object",
+    "description": "Request was denied due to request throttling. Clients should implement exponential backoff and retry.",
+    "required": [
+     "message"
+    ],
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "The exception type identifier for clients to programmatically identify the exception"
+     },
+     "message": {
+      "type": "string"
+     },
+     "serviceCode": {
+      "type": "string"
+     },
+     "quotaCode": {
+      "type": "string"
+     }
+    }
+   },
+   "TradeInInfo": {
+    "type": "object",
+    "description": "Container for set of attributes that specifies trade-in information of the product.",
+    "properties": {
+     "isEligibleForTradeIn": {
+      "type": "boolean"
+     },
+     "price": {
+      "$ref": "#/components/schemas/TradeInPrice"
+     }
+    }
+   },
+   "TradeInPrice": {
+    "type": "object",
+    "description": "Specifies trade-in price of the product.",
+    "properties": {
+     "amount": {
+      "type": "number"
+     },
+     "currency": {
+      "type": "string"
+     },
+     "displayAmount": {
+      "type": "string"
+     }
+    }
+   },
+   "UnauthorizedExceptionReason": {
+    "description": "Possible reasons for authentication failure",
+    "type": "string",
+    "enum": [
+     "TokenExpired",
+     "InvalidToken",
+     "InvalidIssuer",
+     "MissingClaim",
+     "MissingKeyId",
+     "UnsupportedClient",
+     "InvalidClient",
+     "MissingCredential",
+     "Other"
+    ],
+    "x-named": true
+   },
+   "UnauthorizedExceptionResponseContent": {
+    "type": "object",
+    "description": "Exception indicating missing or bad authentication for the operation.",
+    "required": [
+     "reason"
+    ],
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "The exception type identifier for clients to programmatically identify the exception"
+     },
+     "message": {
+      "type": "string"
+     },
+     "reason": {
+      "$ref": "#/components/schemas/UnauthorizedExceptionReason"
+     }
+    }
+   },
+   "UnitBasedAttribute": {
+    "type": "object",
+    "description": "Container for attribute which defines unit of a dimension based attribute.",
+    "properties": {
+     "displayValue": {
+      "type": "number"
+     },
+     "label": {
+      "type": "string"
+     },
+     "locale": {
+      "type": "string"
+     },
+     "unit": {
+      "type": "string"
+     }
+    }
+   },
+   "ValidationExceptionField": {
+    "type": "object",
+    "description": "Stores information about a field that failed validation",
+    "required": [
+     "name",
+     "message"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     }
+    }
+   },
+   "ValidationExceptionReason": {
+    "description": "Possible reasons a request failed validation",
+    "type": "string",
+    "enum": [
+     "UnknownOperation",
+     "CannotParse",
+     "FieldValidationFailed",
+     "InvalidAssociate",
+     "InvalidPartnerTag",
+     "Other"
+    ],
+    "x-named": true
+   },
+   "ValidationExceptionResponseContent": {
+    "type": "object",
+    "description": "The input fails to satisfy the constraints specified by the service. Use ValidationExceptionReason and fieldList to identify specific issues.",
+    "required": [
+     "message",
+     "reason"
+    ],
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "The exception type identifier for clients to programmatically identify the exception"
+     },
+     "message": {
+      "type": "string"
+     },
+     "reason": {
+      "$ref": "#/components/schemas/ValidationExceptionReason"
+     },
+     "fieldList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/ValidationExceptionField"
+      },
+      "description": "List of validation exception fields"
+     }
+    }
+   },
+   "VariationAttribute": {
+    "type": "object",
+    "description": "Container for Variation information on which the item is variating.",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "value": {
+      "type": "string"
+     }
+    }
+   },
+   "VariationDimension": {
+    "type": "object",
+    "description": "The container for variation dimension which represent a dimension and all its possible values.",
+    "properties": {
+     "displayName": {
+      "type": "string",
+      "description": "Display name of the variation dimension, suitable for presentation to users."
+     },
+     "locale": {
+      "type": "string",
+      "description": "Locale of the variation dimension display name."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the variation dimension (e.g., 'Size', 'Color')."
+     },
+     "values": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "List of possible values for this variation dimension."
+     }
+    }
+   },
+   "VariationSummary": {
+    "type": "object",
+    "description": "The container for Variations Summary response. It consists of metadata of variations response like page numbers, number of variations, Price range and Variation Dimensions.",
+    "properties": {
+     "pageCount": {
+      "type": "number",
+      "description": "Number of pages in the variation result set."
+     },
+     "price": {
+      "$ref": "#/components/schemas/VariationSummaryPrice"
+     },
+     "variationCount": {
+      "type": "number",
+      "description": "Total number of variations available for the product. This represents the complete count of all child ASINs across all pages. Use this value along with pageCount to understand the full scope of available variations."
+     },
+     "variationDimensions": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/VariationDimension"
+      },
+      "description": "List of variation dimensions associated with the product. Variation dimensions define the attributes on which products vary (e.g., size, color). Each dimension includes: - Display name and locale for presentation - Dimension name (internal identifier) - List of all possible values for that dimension  For example, a clothing item might have two dimensions: 'Size' with values ['S', 'M', 'L'] and 'Color' with values ['Red', 'Blue', 'Green']. These dimensions help users understand how variations differ from each other."
+     }
+    }
+   },
+   "VariationSummaryPrice": {
+    "type": "object",
+    "description": "The container for highest and lowest price for variations.",
+    "properties": {
+     "highestPrice": {
+      "$ref": "#/components/schemas/Money"
+     },
+     "lowestPrice": {
+      "$ref": "#/components/schemas/Money"
+     }
+    }
+   },
+   "VariationsResult": {
+    "type": "object",
+    "description": "The container for Variations response. It consists of items and variation summary. Items contains the list of product variations with their attributes (e.g., different colors, sizes). VariationSummary provides metadata about the complete set of variations including pagination info, price range, and the dimensions along which products vary.",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Item"
+      },
+      "description": "List of Item which is a container for item information."
+     },
+     "variationSummary": {
+      "$ref": "#/components/schemas/VariationSummary"
+     }
+    }
+   },
+   "WebsiteSalesRank": {
+    "type": "object",
+    "description": "Container for Website Sales Rank associated with a product. Includes BrowseNodeId, DisplayName, ContextFreeName and SalesRank information.",
+    "properties": {
+     "contextFreeName": {
+      "type": "string"
+     },
+     "displayName": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     },
+     "salesRank": {
+      "type": "number"
+     }
+    }
+   }
+  }
+ }
+}

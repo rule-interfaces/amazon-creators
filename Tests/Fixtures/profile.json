@@ -1,0 +1,105 @@
+{
+  "namespace": "Amazon.Creators",
+  "module": "Amazon Creators",
+  "outer": "Amazon",
+  "omitted": [
+    "x-marketplace"
+  ],
+  "operations": {
+    "POST /catalog/v1/getBrowseNodes": "callAsFunction",
+    "POST /catalog/v1/getFeed": "callAsFunction",
+    "POST /catalog/v1/getItems": "callAsFunction",
+    "POST /catalog/v1/getVariations": "callAsFunction",
+    "POST /catalog/v1/listFeeds": "callAsFunction",
+    "POST /catalog/v1/searchItems": "callAsFunction",
+    "POST /reports/v1/getReport": "callAsFunction",
+    "POST /reports/v1/listReports": "callAsFunction"
+  },
+  "formatTypes": {
+    "gtin": {
+      "type": "GS1.GeneralSpecificationsStandard.GTIN",
+      "module": "GS1_General_Specifications_Standard",
+      "json": "GS1_General_Specifications_Standard_JSON",
+      "form": "GS1_General_Specifications_Standard_Form"
+    }
+  },
+  "formats": {
+    "GTINAttribute": {
+      "displayValues": "gtin"
+    }
+  },
+  "corrections": {
+    "components": {
+      "schemas": {
+        "GTINAttribute": {
+          "type": "object",
+          "description": "The barcodes of an item: the standard attribute with several values, each of them a barcode number.",
+          "properties": {
+            "displayValues": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "label": {
+              "type": "string"
+            },
+            "locale": {
+              "type": "string"
+            }
+          }
+        },
+        "ExternalIds": {
+          "properties": {
+            "eans": {
+              "$ref": "#/components/schemas/GTINAttribute",
+              "allOf": null
+            },
+            "isbns": {
+              "$ref": "#/components/schemas/GTINAttribute",
+              "allOf": null
+            },
+            "upcs": {
+              "$ref": "#/components/schemas/GTINAttribute",
+              "allOf": null
+            }
+          }
+        },
+        "Money": {
+          "properties": {
+            "amount": {
+              "format": "decimal"
+            }
+          }
+        },
+        "TradeInPrice": {
+          "properties": {
+            "amount": {
+              "format": "decimal"
+            }
+          }
+        },
+        "GetVariationsRequestContent": {
+          "properties": {
+            "variationCount": {
+              "type": "integer"
+            },
+            "variationPage": {
+              "type": "integer"
+            }
+          }
+        },
+        "SearchItemsRequestContent": {
+          "properties": {
+            "itemCount": {
+              "type": "integer"
+            },
+            "itemPage": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}
