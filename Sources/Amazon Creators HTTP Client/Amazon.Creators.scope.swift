@@ -4,12 +4,12 @@
     public import IETF_RFC_6749
 
     extension Amazon.Creators {
-        public static var scope: IETF.RFC.`6749`.Scope {
+        public static let scope: IETF.RFC.`6749`.Scope = {
             do {
                 return try IETF.RFC.`6749`.Scope("creatorsapi::default")
             } catch {
                 preconditionFailure("the scope of the Creators API is one token of RFC 6749")
             }
-        }
+        }()
     }
 #endif
