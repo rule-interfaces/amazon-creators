@@ -45,6 +45,7 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Command", condition: .when(traits: ["Generator"]))]
         ),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
         .package(url: "https://github.com/rule-interfaces/amazon-login", branch: "main"),
     ],
     targets: [
@@ -64,6 +65,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON Decimal", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(
