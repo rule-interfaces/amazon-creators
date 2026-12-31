@@ -10,29 +10,33 @@ extension Amazon.Creators.Failure {
         public var message: String?
         public var reason: String?
         public var fieldList: [Amazon.Creators.Failure.Fault]?
-        public var resourceId: String?
-        public var resourceType: String?
-        public var serviceCode: String?
-        public var quotaCode: String?
+        @Named("resourceId")
+        public var resource: String?
+        @Named("resourceType")
+        public var kind: String?
+        @Named("serviceCode")
+        public var service: String?
+        @Named("quotaCode")
+        public var quota: String?
 
         public init(
             type: String? = nil,
             message: String? = nil,
             reason: String? = nil,
             fieldList: [Amazon.Creators.Failure.Fault]? = nil,
-            resourceId: String? = nil,
-            resourceType: String? = nil,
-            serviceCode: String? = nil,
-            quotaCode: String? = nil
+            resource: String? = nil,
+            kind: String? = nil,
+            service: String? = nil,
+            quota: String? = nil
         ) {
             self.type = type
             self.message = message
             self.reason = reason
             self.fieldList = fieldList
-            self.resourceId = resourceId
-            self.resourceType = resourceType
-            self.serviceCode = serviceCode
-            self.quotaCode = quotaCode
+            self.resource = resource
+            self.kind = kind
+            self.service = service
+            self.quota = quota
         }
     }
 }

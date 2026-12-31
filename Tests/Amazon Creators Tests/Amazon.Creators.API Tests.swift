@@ -95,6 +95,16 @@ extension `Amazon.Creators.API Tests` {
     }
 
     @Test
+    func `a refusal reads the resource and the quota under Amazon's names`() async throws {
+        let body = #"{"message":"No","resourceId":"feed-1","resourceType":"Feed","serviceCode":"creators","quotaCode":"calls"}"#
+        let explanation = Amazon.Creators.Failure.Explanation(message: "No", resource: "feed-1", kind: "Feed", service: "creators", quota: "calls")
+
+        await #expect(throws: Amazon.Creators.Failure.refused(.notFound, explanation)) {
+            try await Self.answering(.notFound, body).catalog.v1.listFeeds()
+        }
+    }
+
+    @Test
     func `a refusal without a readable body still gives the status`() async throws {
         await #expect(throws: Amazon.Creators.Failure.refused(.init(429), .init())) {
             try await Self.answering(.init(429), "slow down").catalog.v1.listFeeds()
