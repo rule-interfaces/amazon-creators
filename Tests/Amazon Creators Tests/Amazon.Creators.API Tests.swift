@@ -61,10 +61,9 @@ extension `Amazon.Creators.API Tests` {
     @Test
     func `a written reply is read back with the same fields`() async throws {
         let reply = try await Self.answering(.ok, Self.item).catalog.v1.getItems(partnerTag: "invented-20", itemIds: ["B00EXAMPLE"])
-        var written: [UInt8] = []
-        try Amazon.Creators.GetItemsResponseContent.coder.serialize(reply, into: &written)
+        let written: [Byte] = try Amazon.Creators.GetItemsResponseContent.coder.serialize(reply)
 
-        #expect(Fixture.same(try Fixture.json(Swift::String(decoding: written, as: UTF8.self)), try Fixture.json(Self.item)))
+        #expect(Fixture.same(try Fixture.json(Swift::String(decoding: written.map(\.bitPattern), as: UTF8.self)), try Fixture.json(Self.item)))
     }
 
     @Test

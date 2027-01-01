@@ -28,14 +28,14 @@ extension Amazon.Creators.Failure.Refusal: Coding {
 
     public func serialize(_ output: Amazon.Creators.Failure, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
         guard case .refused(let status, let explanation) = output else { throw .unprintable }
-        var written: [UInt8] = []
+        let written: [Byte]
         do throws(JSON.Error) {
-            try Amazon.Creators.Failure.Explanation.coder.serialize(explanation, into: &written)
+            written = try Amazon.Creators.Failure.Explanation.coder.serialize(explanation)
         } catch {
             throw .unprintable
         }
         buffer.status = status
-        buffer.content = written.map(Byte.init(bitPattern:))
+        buffer.content = written
     }
 
     private static func explanation(_ content: [Byte]) -> Amazon.Creators.Failure.Explanation {
