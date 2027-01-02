@@ -13,7 +13,7 @@ import Testing
 extension `Amazon.Creators.API Tests` {
     static func answering(_ status: IETF.RFC.`9110`.Status, _ body: Swift.String) -> Amazon.Creators.Path {
         Amazon.Creators.Path(
-            Amazon.Creators.API(sending: { _ in HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:))) })
+            Amazon.Creators.API(sending: { _ in HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body)) })
         )
     }
 
@@ -29,7 +29,7 @@ extension `Amazon.Creators.API Tests` {
         #expect(request.method == .post)
         #expect(request.target.reference == "/catalog/v1/searchItems")
         #expect(
-            Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+            Swift::String(decoding: request.content ?? [], as: UTF8.self)
                 == #"{"partnerTag":"invented-20","keywords":"kettle"}"#
         )
         #expect(try Amazon.Creators.API.Laws.reads(call))
@@ -63,7 +63,7 @@ extension `Amazon.Creators.API Tests` {
         let reply = try await Self.answering(.ok, Self.item).catalog.v1.getItems(partnerTag: "invented-20", itemIds: ["B00EXAMPLE"])
         let written: [Byte] = try Amazon.Creators.GetItemsResponseContent.coder.serialize(reply)
 
-        #expect(Fixture.same(try Fixture.json(Swift::String(decoding: written.map(\.bitPattern), as: UTF8.self)), try Fixture.json(Self.item)))
+        #expect(Fixture.same(try Fixture.json(Swift::String(decoding: written, as: UTF8.self)), try Fixture.json(Self.item)))
     }
 
     @Test

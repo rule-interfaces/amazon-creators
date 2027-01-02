@@ -18,7 +18,7 @@
 
     extension `Amazon.Creators.client Tests` {
         static func body(_ request: IETF.RFC.`9110`.Message.Request<[Byte]>) -> Swift.String {
-            Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+            Swift::String(decoding: request.content ?? [], as: UTF8.self)
         }
 
         static func field(_ name: Swift.String, of request: IETF.RFC.`9110`.Message.Request<[Byte]>) -> [Swift.String] {
@@ -41,7 +41,7 @@
                     return requests.count
                 }
                 let text = count == 1 ? #"{"access_token":"token-invented","token_type":"bearer","expires_in":3600}"# : "{}"
-                return IETF.RFC.`9110`.Message.Response(status: .ok, content: text.utf8.map(Byte.init(bitPattern:)))
+                return IETF.RFC.`9110`.Message.Response(status: .ok, content: [Byte](bitPatterns: text.utf8))
             }
             let login = Amazon.Login(
                 in: Amazon.Creators.Version.europe.region,
